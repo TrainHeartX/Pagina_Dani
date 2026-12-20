@@ -1,0 +1,58 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencias, builds y subcarpeta de la version nueva (vive en rama version-nueva)
+node_modules
+dist
+dist-ssr
+hostinger
+hostinger.zip
+version nueva/
+.ruff_cache/
+*.local
+
+# Variables de entorno y secretos (NO SUBIR A GITHUB)
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+client_secret_*.json
+credentials.json
+token.json
+**/credentials.json
+**/token.json
+.agents/
+CORREO.md
+
+# Bases de datos y archivos financieros locales
+database.sqlite
+*.sqlite
+*.sqlite3
+*.db
+accounting.json
+
+# Archivos pesados y temporales de trabajo
+scratch/
+*.pdf
+/videoanderson.mp4
+lanzar_respaldo_empresa.bat
+start_web_version_nueva.bat
+
+# Editor y sistema operativo
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
