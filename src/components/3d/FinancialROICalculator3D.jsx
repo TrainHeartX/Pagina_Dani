@@ -25,7 +25,7 @@ export default function FinancialROICalculator3D({ onOpenProspectForm }) {
 
   const handleWhatsAppConsult = () => {
     playGoldChimeSound();
-    const phone = '16264845350';
+    const phone = '19093298849';
     const text = encodeURIComponent(`¡Hola Anderson! Estuve usando la Calculadora de Ingresos Gano Excel en tu página y me interesa aprender a generar $${totalMonthlyUSD.toFixed(0)} USD al mes con la distribución y mi propio equipo.`);
     window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
   };
