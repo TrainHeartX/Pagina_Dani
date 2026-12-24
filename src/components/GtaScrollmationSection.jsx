@@ -175,12 +175,12 @@ export default function GtaScrollmationSection({
   return (
     <section
       ref={sectionRef}
-      className="relative flex flex-col md:flex-row w-full overflow-x-clip"
+      className="relative flex flex-col lg:flex-row w-full overflow-x-clip"
     >
-      {/* ── Columna izquierda (sticky top-0 en desktop, apilada en móvil) ── */}
+      {/* ── Columna izquierda (sticky top-0 en desktop lg+, apilada en móvil/tablet) ── */}
       <div
         ref={stickyColRef}
-        className="relative md:sticky md:top-0 w-full md:w-[45%] min-h-[60vh] md:h-screen flex-shrink-0 overflow-hidden z-10"
+        className="relative lg:sticky lg:top-0 w-full lg:w-[45%] min-h-[60vh] lg:h-screen flex-shrink-0 overflow-hidden z-10"
       >
         {/* Imagen de fondo con zoom y soporte de crossfade */}
         <div className="absolute inset-0 overflow-hidden">
@@ -207,7 +207,7 @@ export default function GtaScrollmationSection({
             style={{ background: 'linear-gradient(135deg, rgba(30,15,11,0.75) 0%, rgba(30,15,11,0.35) 100%)' }}
           />
           {/* Gradiente lateral para blend con el contenido */}
-          <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-r from-transparent to-[#150B07]/80 hidden md:block" />
+          <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-r from-transparent to-[#150B07]/80 hidden lg:block" />
         </div>
 
         {/* Título flotante sobre la imagen */}
@@ -282,7 +282,7 @@ export default function GtaScrollmationSection({
           <div
             key={i}
             ref={(el) => { panelRefs.current[i] = el; }}
-            className="min-h-[60vh] md:min-h-screen flex flex-col justify-center px-5 sm:px-8 md:px-16 py-16 md:py-24 relative"
+            className="min-h-[60vh] lg:min-h-screen flex flex-col justify-center px-5 sm:px-8 lg:px-16 py-16 lg:py-24 relative"
           >
             {/* Línea vertical de progreso */}
             <div className="absolute left-0 top-0 bottom-0 w-1 bg-white/5">

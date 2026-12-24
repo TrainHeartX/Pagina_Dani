@@ -1954,7 +1954,7 @@ function App() {
             <Menu className="w-5 h-5 text-gold-400" />
           </button>
           <div className="flex flex-col min-w-0">
-            <span className="font-serif text-xs sm:text-sm font-bold text-white tracking-wide truncate max-w-[140px] sm:max-w-none leading-tight">{uiTranslations[language].title}</span>
+            <span className="font-serif text-[11px] sm:text-sm font-bold text-white tracking-wide leading-tight whitespace-nowrap truncate max-w-[155px] sm:max-w-none">{uiTranslations[language].title}</span>
             <span className="text-[9px] font-black uppercase tracking-widest text-gold-400/90 flex items-center gap-1">
               ANDERSON BALLEN
               <span className="px-1.5 py-0.2 rounded bg-gradient-to-r from-gold-500 via-gano-red to-gold-400 text-luxury-black font-black text-[9px] shadow-[0_0_10px_rgba(212,163,66,0.5)]">
