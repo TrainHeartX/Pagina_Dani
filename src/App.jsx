@@ -1817,6 +1817,15 @@ function App() {
             </button>
           </div>
 
+          {/* Switch to New Version */}
+          <a
+            href="./nueva/"
+            className="flex items-center justify-center gap-2 w-full px-3 py-2.5 rounded-xl bg-gradient-to-r from-[#D4A342]/15 via-[#D32F2F]/15 to-[#D4A342]/15 hover:from-[#D4A342]/30 hover:to-[#D32F2F]/25 border border-[#D4A342]/45 hover:border-[#F0D080] text-[#F0D080] text-[10px] font-extrabold uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(212,163,66,0.18)]"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-[#D4A342]" />
+            <span>{language === 'es' ? 'Ver Versión Nueva' : 'Try New Version'}</span>
+          </a>
+
           {/* Navigation Links */}
           <nav className="flex flex-col gap-1.5">
             {[
@@ -1955,6 +1964,16 @@ function App() {
           </div>
         </div>
         <div className="flex items-center gap-2">
+          {/* Switch to New Version (Mobile) */}
+          <a
+            href="./nueva/"
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-[10px] font-extrabold rounded-lg border border-[#D4A342]/50 bg-[#D4A342]/15 text-[#F0D080] hover:border-[#F0D080] transition-all uppercase shadow-sm"
+            title={language === 'es' ? 'Cambiar a Versión Nueva' : 'Switch to New Version'}
+          >
+            <Sparkles className="w-3 h-3 text-[#D4A342]" />
+            <span>{language === 'es' ? 'Nueva' : 'New'}</span>
+          </a>
+
           {/* Language Selector Toggle */}
           <button
             onClick={() => setLanguage(language === 'es' ? 'en' : 'es')}
