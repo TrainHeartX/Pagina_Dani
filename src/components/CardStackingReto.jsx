@@ -54,7 +54,7 @@ export const CardStackingReto = ({ uiTranslations, language }) => {
       role: uiTranslations[language].participante_reto,
       badge: 'Día 7 — Salud Digestiva',
       quote: '"Integrar el Ganoderma Lucidum a mi rutina diaria reguló mi digestión y eliminó la pesadez tras cada comida. Es una verdadera diferencia en bienestar."',
-      image: './Imagenes/2.jpeg',
+      image: './Imagenes/WhatsApp%20Image%202026-07-10%20at%2010.43.20%20PM%20(1).jpeg',
     }
   ];
 

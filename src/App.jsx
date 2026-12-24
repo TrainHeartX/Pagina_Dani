@@ -1953,8 +1953,8 @@ function App() {
           >
             <Menu className="w-5 h-5 text-gold-400" />
           </button>
-          <div className="flex flex-col">
-            <span className="font-serif text-sm font-bold text-white tracking-wide">{uiTranslations[language].title}</span>
+          <div className="flex flex-col min-w-0">
+            <span className="font-serif text-xs sm:text-sm font-bold text-white tracking-wide truncate max-w-[140px] sm:max-w-none leading-tight">{uiTranslations[language].title}</span>
             <span className="text-[9px] font-black uppercase tracking-widest text-gold-400/90 flex items-center gap-1">
               ANDERSON BALLEN
               <span className="px-1.5 py-0.2 rounded bg-gradient-to-r from-gold-500 via-gano-red to-gold-400 text-luxury-black font-black text-[9px] shadow-[0_0_10px_rgba(212,163,66,0.5)]">
@@ -2031,7 +2031,7 @@ function App() {
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 300 }}
-              className="relative w-full max-w-lg bg-[#0D0704]/98 backdrop-blur-2xl border-t border-gold-500/30 rounded-t-3xl p-6 flex flex-col justify-between z-10 shadow-[0_-15px_50px_rgba(0,0,0,0.95)] max-h-[85vh] overflow-y-auto"
+              className="relative w-full max-w-lg bg-[#0D0704]/98 backdrop-blur-2xl border-t border-gold-500/30 rounded-t-3xl p-5 sm:p-6 flex flex-col justify-between z-10 shadow-[0_-15px_50px_rgba(0,0,0,0.95)] max-h-[85vh] overflow-y-auto overflow-x-hidden"
             >
               {/* Pull handle bar */}
               <div className="w-12 h-1.5 rounded-full bg-gold-500/40 mx-auto mb-4" />
@@ -2261,7 +2261,7 @@ function App() {
       </nav>
 
       {/* MAIN CONTENT AREA */}
-      <main className={`flex-1 min-w-0 min-h-screen ${selectedCategory === 'presentacion' ? 'p-0' : 'p-6 pb-24 md:pb-6'}`}>
+      <main className={`flex-1 min-w-0 min-h-screen ${selectedCategory === 'presentacion' ? 'p-0 pb-20 md:pb-0' : 'p-4 sm:p-6 pb-24 md:pb-6'}`}>
         <div
           key={selectedCategory}
           className={selectedCategory === 'presentacion' ? 'w-full' : 'max-w-7xl mx-auto space-y-12 page-fade-in'}
@@ -3162,7 +3162,7 @@ function App() {
           )}
 
           {/* FOOTER */}
-          <footer className="border-t border-gold-500/30 py-12 px-4 sm:px-6 lg:px-8 bg-[#060301] text-white relative z-20">
+          <footer className="border-t border-gold-500/30 py-12 pb-24 md:pb-12 px-4 sm:px-6 lg:px-8 md:pr-24 bg-[#060301] text-white relative z-20">
             <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
               <div>
                 <p
@@ -5584,8 +5584,8 @@ function App() {
         )}
       </AnimatePresence>
 
-      {/* CHATBOT FLOATING BUTTON AND WINDOW */}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+      {/* CHATBOT FLOATING BUTTON AND WINDOW (Stacked above WhatsApp pulse) */}
+      <div className="fixed bottom-36 right-4 md:bottom-24 md:right-6 z-50 flex flex-col items-end">
         <AnimatePresence>
           {isChatOpen && (
             isThreadsViewOpen ? (

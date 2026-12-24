@@ -101,7 +101,7 @@ function FilmGrain({ opacity = 0.04 }) {
 // ─────────────────────────────────────────────────────────────────────────────
 function ProgressDots({ total, active }) {
   return (
-    <div className="fixed right-6 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-3 pointer-events-none">
+    <div className="hidden lg:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-3 pointer-events-none">
       {Array.from({ length: total }).map((_, i) => (
         <div
           key={i}
@@ -899,9 +899,9 @@ export default function PresentacionCinematica({
           <div className="absolute inset-0 bg-gradient-to-t from-[#0D0805]/60 via-transparent to-transparent pointer-events-none" />
         </div>
 
-        {/* Content Right sin difuminado sobre la imagen para máxima claridad */}
-        <div className="relative z-10 px-6 md:px-12 lg:px-16 py-16 md:py-24 max-w-2xl text-right">
-          <div className="p-6 md:p-8 rounded-3xl bg-black/25 border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.85)]">
+        {/* Content Right con mejor contraste en móvil */}
+        <div className="relative z-10 px-4 sm:px-6 md:px-12 lg:px-16 py-16 md:py-24 max-w-2xl text-right">
+          <div className="p-5 sm:p-6 md:p-8 rounded-3xl bg-black/55 md:bg-black/35 backdrop-blur-sm border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.85)]">
             <div className="slide-accent-line h-0.5 w-20 mb-6 ml-auto"
               style={{ background: 'linear-gradient(270deg, #D32F2F, transparent)' }} />
 
@@ -1046,7 +1046,7 @@ export default function PresentacionCinematica({
         <div className="absolute inset-0 pointer-events-none"
           style={{ background: 'radial-gradient(ellipse at center, transparent 15%, rgba(0,0,0,0.82) 100%)' }} />
 
-        <div className="relative z-10 flex flex-col items-center justify-center px-8 py-24 max-w-3xl w-full">
+        <div className="relative z-10 flex flex-col items-center justify-center px-5 sm:px-8 py-20 sm:py-24 max-w-3xl w-full">
           <div className="slide-accent-line h-px w-32 mb-8 mx-auto"
             style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }} />
 
@@ -1055,7 +1055,7 @@ export default function PresentacionCinematica({
             {language === 'es' ? 'EL DESAFÍO' : 'THE CHALLENGE'}
           </span>
 
-          <h3 className="font-serif mb-8 leading-[1.0]" style={{ fontSize: 'clamp(3rem, 7.5vw, 6.5rem)', fontWeight: 900 }}>
+          <h3 className="font-serif mb-8 leading-[1.05]" style={{ fontSize: 'clamp(2.2rem, 7vw, 6.2rem)', fontWeight: 900 }}>
             {(language === 'es' ? ['7 Días Para', 'Sentir La', 'Diferencia'] : ['7 Days To', 'Feel The', 'Difference']).map((line, i) => (
               <div key={i} className="overflow-hidden">
                 <div className="slide-title-line block text-white" style={{ visibility: 'hidden' }}>
@@ -1081,7 +1081,7 @@ export default function PresentacionCinematica({
 
           {onNavigate && (
             <button
-              className="slide-cta gta-shimmer-btn relative overflow-hidden inline-flex items-center gap-3 px-12 py-5 rounded-xl font-black uppercase text-sm tracking-wider cursor-pointer transition-all duration-300"
+              className="slide-cta gta-shimmer-btn relative overflow-hidden inline-flex items-center justify-center gap-3 px-6 sm:px-12 py-4 sm:py-5 rounded-xl font-black uppercase text-xs sm:text-sm tracking-wider cursor-pointer transition-all duration-300 max-w-full"
               style={{
                 background: `linear-gradient(135deg, ${accent} 0%, #C48B36 100%)`,
                 color: '#1E0F0B',
@@ -1346,7 +1346,7 @@ export default function PresentacionCinematica({
           </div>
 
           {/* Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-6">
             {[
               { icon: '🌎', target: 70,   suffix: '+', label: language === 'es' ? 'Países' : 'Countries',       color: accent },
               { icon: '🏆', target: 25,   suffix: '+', label: language === 'es' ? 'Años' : 'Years',            color: '#C5A880' },
@@ -1357,7 +1357,7 @@ export default function PresentacionCinematica({
             ].map((stat, i) => (
               <div
                 key={i}
-                className="stat-card relative flex flex-col items-center justify-center p-8 md:p-10 rounded-2xl text-center group cursor-default backdrop-blur-md transition-all duration-500"
+                className="stat-card relative flex flex-col items-center justify-center p-4 sm:p-6 md:p-8 rounded-2xl text-center group cursor-default backdrop-blur-md transition-all duration-500 overflow-hidden min-w-0"
                 style={{
                   background: 'rgba(20, 12, 8, 0.65)',
                   border: '1px solid rgba(212,163,66,0.18)',
@@ -1372,16 +1372,16 @@ export default function PresentacionCinematica({
                 <div className="absolute top-0 left-0 w-6 h-px rounded-tr" style={{ background: stat.color }} />
                 <div className="absolute top-0 left-0 h-6 w-px rounded-bl" style={{ background: stat.color }} />
 
-                <span className="text-4xl md:text-5xl mb-5 block" role="img">{stat.icon}</span>
+                <span className="text-3xl sm:text-4xl md:text-5xl mb-3 sm:mb-5 block" role="img">{stat.icon}</span>
                 <span
-                  className="card-num font-serif font-black leading-none mb-3 tabular-nums"
+                  className="card-num font-serif font-black leading-none mb-2 sm:mb-3 tabular-nums max-w-full"
                   data-target={stat.target}
                   data-suffix={stat.suffix}
-                  style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', color: stat.color }}
+                  style={{ fontSize: 'clamp(1.65rem, 4vw, 3.5rem)', color: stat.color }}
                 >
                   0{stat.suffix}
                 </span>
-                <span className="text-[11px] font-black uppercase tracking-[0.15em] text-white/50">
+                <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-[0.08em] sm:tracking-[0.15em] text-white/50 break-words max-w-full">
                   {stat.label}
                 </span>
 

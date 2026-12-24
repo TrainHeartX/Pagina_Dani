@@ -152,7 +152,7 @@ export default function Product3DViewer({ onAddToCart }) {
         </div>
 
         {/* Right Column: Interactive 3D Canvas Viewport */}
-        <div className="lg:col-span-7 relative h-[450px] md:h-[520px] rounded-3xl bg-gradient-to-b from-zinc-950/90 to-zinc-900/90 border border-gold-500/30 overflow-hidden shadow-inner group">
+        <div className="lg:col-span-7 relative h-[320px] sm:h-[420px] md:h-[520px] rounded-3xl bg-gradient-to-b from-zinc-950/90 to-zinc-900/90 border border-gold-500/30 overflow-hidden shadow-inner group">
           
           {/* Controls Bar Overlay */}
           <div className="absolute top-4 right-4 z-20 flex items-center gap-2 bg-zinc-900/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-gold-500/30">
@@ -171,7 +171,7 @@ export default function Product3DViewer({ onAddToCart }) {
           </div>
 
           {/* Interactive Instructions Hint */}
-          <div className="absolute bottom-4 left-4 z-20 pointer-events-none flex items-center gap-2 bg-zinc-950/70 backdrop-blur-md px-3 py-1.5 rounded-xl border border-zinc-800 text-[11px] text-zinc-400">
+          <div className="absolute bottom-3 left-3 right-3 sm:right-auto z-20 pointer-events-none flex items-center gap-2 bg-zinc-950/75 backdrop-blur-md px-3 py-1.5 rounded-xl border border-zinc-800 text-[10px] sm:text-[11px] text-zinc-400">
             <Info className="w-3.5 h-3.5 text-gold-400" />
             <span>Arrastra para rotar en 3D • Scroll para zoom</span>
           </div>
