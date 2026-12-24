@@ -39,10 +39,11 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   text-rendering: optimizeLegibility;
 }
 
@@ -178,11 +179,11 @@ html {
    GLASSMORPHISM
    ═══════════════════════════════════════════════════════════════════════════ */
 .glass-panel {
-  background: rgba(20, 11, 7, 0.88);
-  backdrop-filter: blur(var(--blur-md)) saturate(180%);
-  -webkit-backdrop-filter: blur(var(--blur-md)) saturate(180%);
-  border: 1px solid rgba(212, 163, 66, 0.25);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  background: rgba(12, 6, 3, 0.96);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(212, 163, 66, 0.3);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
 }
 
 .glass-panel-dark {

@@ -158,26 +158,26 @@ export default function AwwwardsCinemaHUD({
       </div>
 
       {/* ── Main Top Floating HUD Header ────────────────────────────────────── */}
-      <header className="fixed top-3 left-0 right-0 z-[60] px-3 sm:px-6 pointer-events-none">
+      <header className="fixed top-3 left-0 right-0 z-[60] px-2.5 sm:px-5 pointer-events-none">
         <div
-          className="max-w-[1440px] mx-auto rounded-2xl px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 sm:gap-4 pointer-events-auto transition-all duration-500"
+          className="max-w-[1440px] mx-auto rounded-2xl px-2.5 sm:px-4 py-2 flex items-center justify-between gap-1.5 sm:gap-3 pointer-events-auto transition-all duration-500 min-w-0"
           style={{
-            background: 'rgba(8, 4, 2, 0.82)',
+            background: 'rgba(8, 4, 2, 0.88)',
             backdropFilter: 'blur(24px) saturate(180%)',
             WebkitBackdropFilter: 'blur(24px) saturate(180%)',
-            border: '1px solid rgba(212, 163, 66, 0.22)',
+            border: '1px solid rgba(212, 163, 66, 0.24)',
             boxShadow: '0 20px 50px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06)',
           }}
         >
           {/* ── LEFT: Brand Emblem + Active Chapter Pill ──────────────────── */}
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0">
             <button
               onClick={() => onSelectAct('genesis')}
               onMouseEnter={playHoverTickSound}
-              className="flex items-center gap-2.5 text-left group cursor-pointer shrink-0"
+              className="flex items-center gap-2 text-left group cursor-pointer shrink-0"
             >
               <div
-                className="w-9 h-9 rounded-xl flex items-center justify-center font-serif font-black text-sm text-[#080402] shadow-[0_0_20px_rgba(212,163,66,0.45)] group-hover:scale-105 transition-transform"
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center font-serif font-black text-xs sm:text-sm text-[#080402] shadow-[0_0_20px_rgba(212,163,66,0.45)] group-hover:scale-105 transition-transform shrink-0"
                 style={{
                   background: 'linear-gradient(135deg, #F0D080 0%, #D4A342 55%, #C48B36 100%)',
                 }}
@@ -186,43 +186,43 @@ export default function AwwwardsCinemaHUD({
               </div>
               <div className="hidden sm:flex flex-col">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-serif text-xs sm:text-sm font-black tracking-wide text-white group-hover:text-[#F0D080] transition-colors">
+                  <span className="font-serif text-xs font-black tracking-wide text-white group-hover:text-[#F0D080] transition-colors whitespace-nowrap">
                     GANO EXCEL
                   </span>
-                  <span className="px-1.5 py-0.5 rounded bg-gradient-to-r from-[#D4A342] via-[#D32F2F] to-[#D4A342] text-[#050301] font-black text-[9px] tracking-wider shadow-[0_0_10px_rgba(212,163,66,0.5)]">
+                  <span className="hidden md:inline-block 2xl:inline-block px-1.5 py-0.5 rounded bg-gradient-to-r from-[#D4A342] via-[#D32F2F] to-[#D4A342] text-[#050301] font-black text-[9px] tracking-wider shadow-[0_0_10px_rgba(212,163,66,0.5)]">
                     R#1
                   </span>
                 </div>
-                <span className="text-[9px] font-mono uppercase tracking-[0.22em] text-[#C5A880]">
+                <span className="hidden 2xl:block text-[9px] font-mono uppercase tracking-[0.2em] text-[#C5A880] whitespace-nowrap">
                   ANDERSON BALLEN · USA
                 </span>
               </div>
             </button>
 
-            <div className="hidden md:block h-6 w-px bg-[#D4A342]/20" />
+            <div className="hidden md:block xl:hidden 2xl:block h-6 w-px bg-[#D4A342]/20 shrink-0" />
 
-            {/* Live Chapter Status Pill */}
+            {/* Live Chapter Status Pill (hidden on 1280px xl to prevent collision with 5-act center nav) */}
             <button
               onClick={handleMenuClick}
               onMouseEnter={playHoverTickSound}
-              className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.03] hover:bg-[#D4A342]/15 border border-[#D4A342]/25 transition-all cursor-pointer group"
+              className="hidden md:flex xl:hidden 2xl:flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white/[0.03] hover:bg-[#D4A342]/15 border border-[#D4A342]/25 transition-all cursor-pointer group shrink-0"
               title={language === 'es' ? 'Abrir Índice de Capítulos' : 'Open Chapters Index'}
             >
               <span
-                className="w-2 h-2 rounded-full animate-pulse"
+                className="w-2 h-2 rounded-full animate-pulse shrink-0"
                 style={{ background: currentAct.accent, boxShadow: `0 0 8px ${currentAct.accent}` }}
               />
-              <span className="font-mono text-[10px] font-bold tracking-[0.2em] text-[#D4A342]">
+              <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#D4A342] whitespace-nowrap">
                 {currentAct.roman}
               </span>
-              <span className="text-[11px] font-semibold text-white/90 group-hover:text-white truncate max-w-[130px]">
+              <span className="text-[11px] font-semibold text-white/90 group-hover:text-white truncate max-w-[115px] whitespace-nowrap">
                 {actCopy.shortLabel}
               </span>
             </button>
           </div>
 
-          {/* ── CENTER: 5-Act Interactive Scrubber Pills (Desktop) ────────── */}
-          <nav className="hidden lg:flex items-center gap-1 p-1 rounded-xl bg-[#050301]/90 border border-[#D4A342]/15">
+          {/* ── CENTER: 5-Act Interactive Scrubber Pills (1280px+ xl) ─────── */}
+          <nav className="hidden xl:flex items-center gap-0.5 p-1 rounded-xl bg-[#050301]/90 border border-[#D4A342]/15 shrink min-w-0">
             {CINEMA_ACTS.map((act) => {
               const isActive = activeActId === act.id;
               const copy = act[language] || act.es;
@@ -231,7 +231,7 @@ export default function AwwwardsCinemaHUD({
                   key={act.id}
                   onClick={() => onSelectAct(act.id)}
                   onMouseEnter={playHoverTickSound}
-                  className={`relative px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-[0.14em] transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`relative px-2 2xl:px-2.5 py-1.5 rounded-lg text-[9.5px] 2xl:text-[10px] font-bold uppercase tracking-[0.1em] transition-all cursor-pointer flex items-center gap-1 whitespace-nowrap ${
                     isActive ? 'text-[#050301]' : 'text-zinc-400 hover:text-white'
                   }`}
                 >
@@ -255,12 +255,12 @@ export default function AwwwardsCinemaHUD({
             })}
           </nav>
 
-          {/* ── RIGHT: Cinema Mode, Audio Equalizer, Search, Cart & Menu ──── */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* ── RIGHT: Cinema Mode, Audio, Search, Switch, Lang, Cart & Menu ─ */}
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             {/* Navigation Mode Toggle: Continuous Reel vs Stage Focus */}
             <button
               onClick={handleToggleNavMode}
-              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#D4A342]/25 bg-[#140A06]/90 hover:border-[#D4A342] text-[10px] font-mono font-bold uppercase tracking-wider text-[#F0D080] transition-all cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 p-2 2xl:px-2.5 2xl:py-1.5 rounded-xl border border-[#D4A342]/25 bg-[#140A06]/90 hover:border-[#D4A342] text-[10px] font-mono font-bold uppercase tracking-wider text-[#F0D080] transition-all cursor-pointer whitespace-nowrap shrink-0"
               title={
                 navigationMode === 'story'
                   ? 'Modo Película Continua (Clic para cambiar a Modo Escenario Individual)'
@@ -270,31 +270,31 @@ export default function AwwwardsCinemaHUD({
               {navigationMode === 'story' ? (
                 <>
                   <Film className="w-3.5 h-3.5 text-[#D4A342]" />
-                  <span className="hidden xl:inline">{language === 'es' ? 'REEL CONTINUO' : 'STORY REEL'}</span>
+                  <span className="hidden 2xl:inline">{language === 'es' ? 'REEL' : 'REEL'}</span>
                 </>
               ) : (
                 <>
                   <Layers className="w-3.5 h-3.5 text-[#D32F2F]" />
-                  <span className="hidden xl:inline">{language === 'es' ? 'ESCENARIO' : 'STAGE FOCUS'}</span>
+                  <span className="hidden 2xl:inline">{language === 'es' ? 'STAGE' : 'STAGE'}</span>
                 </>
               )}
             </button>
 
-            {/* 4K Showreel Quick Button */}
+            {/* 4K Showreel Quick Button (only wide desktop so 768px/1280px never crowd) */}
             <button
               onClick={() => onOpenTrailer && onOpenTrailer(0)}
               onMouseEnter={playHoverTickSound}
-              className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#D32F2F]/20 hover:bg-[#D32F2F] text-[#F0D080] hover:text-white border border-[#D32F2F]/40 transition-all text-[10px] font-bold uppercase tracking-wider cursor-pointer"
+              className="hidden 2xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#D32F2F]/20 hover:bg-[#D32F2F] text-[#F0D080] hover:text-white border border-[#D32F2F]/40 transition-all text-[10px] font-bold uppercase tracking-wider cursor-pointer whitespace-nowrap shrink-0"
               title="Ver Showreel 4K"
             >
               <Play className="w-3 h-3 fill-current" />
-              <span className="hidden 2xl:inline">4K REEL</span>
+              <span>4K</span>
             </button>
 
             {/* Spatial Soundscape Equalizer Button */}
             <button
               onClick={handleSoundToggle}
-              className={`p-2 rounded-xl border transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`hidden sm:flex p-2 rounded-xl border transition-all cursor-pointer items-center gap-1.5 shrink-0 ${
                 isAmbientOn
                   ? 'bg-[#D4A342]/20 border-[#D4A342] text-[#F0D080] shadow-[0_0_15px_rgba(212,163,66,0.35)]'
                   : 'bg-[#140A06]/80 border-[#D4A342]/20 text-zinc-400 hover:text-white hover:border-[#D4A342]/50'
@@ -302,7 +302,7 @@ export default function AwwwardsCinemaHUD({
               title={language === 'es' ? 'Audio Espacial 432Hz (Activar/Silenciar)' : 'Spatial Audio 432Hz (Toggle)'}
             >
               {isAmbientOn ? <Volume2 className="w-3.5 h-3.5 text-[#D4A342]" /> : <VolumeX className="w-3.5 h-3.5" />}
-              <div className="hidden sm:flex items-end gap-[2px] h-3">
+              <div className="hidden 2xl:flex items-end gap-[2px] h-3">
                 {[0, 1, 2, 3].map((bar) => (
                   <span
                     key={bar}
@@ -320,28 +320,28 @@ export default function AwwwardsCinemaHUD({
             <button
               onClick={onOpenCommandPalette}
               onMouseEnter={playHoverTickSound}
-              className="p-2 sm:px-2.5 sm:py-1.5 rounded-xl bg-[#140A06]/80 border border-[#D4A342]/25 hover:border-[#D4A342] text-[#C5A880] hover:text-white transition-all flex items-center gap-1.5 cursor-pointer"
+              className="hidden sm:flex p-2 rounded-xl bg-[#140A06]/80 border border-[#D4A342]/25 hover:border-[#D4A342] text-[#C5A880] hover:text-white transition-all items-center gap-1.5 cursor-pointer shrink-0"
               title={language === 'es' ? 'Buscador Rápido (Ctrl+K)' : 'Quick Search (Ctrl+K)'}
             >
               <Search className="w-3.5 h-3.5 text-[#D4A342]" />
-              <span className="hidden xl:inline font-mono text-[10px] text-zinc-400">⌘K</span>
+              <span className="hidden 2xl:inline font-mono text-[10px] text-zinc-400">⌘K</span>
             </button>
 
             {/* Switch to Classic Version */}
             <a
               href="../"
               onMouseEnter={playHoverTickSound}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#140A06]/85 border border-[#D4A342]/30 hover:border-[#F0D080] text-[10px] font-mono font-bold text-[#F0D080] hover:text-white uppercase tracking-wider transition-all"
+              className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-xl bg-[#140A06]/85 border border-[#D4A342]/30 hover:border-[#F0D080] text-[10px] font-mono font-bold text-[#F0D080] hover:text-white uppercase tracking-wider transition-all whitespace-nowrap shrink-0"
               title={language === 'es' ? 'Volver a la Versión Clásica' : 'Switch to Classic Version'}
             >
               <span>↺</span>
-              <span className="hidden xl:inline">{language === 'es' ? 'Clásica' : 'Classic'}</span>
+              <span className="hidden 2xl:inline">{language === 'es' ? 'Clásica' : 'Classic'}</span>
             </a>
 
             {/* Language Toggle */}
             <button
               onClick={handleToggleLanguage}
-              className="px-2.5 py-1.5 rounded-xl bg-[#140A06]/80 border border-[#D4A342]/25 hover:border-[#D4A342] text-[10px] font-mono font-extrabold text-[#D4A342] uppercase transition-all cursor-pointer"
+              className="px-2 sm:px-2.5 py-1.5 rounded-xl bg-[#140A06]/80 border border-[#D4A342]/25 hover:border-[#D4A342] text-[10px] font-mono font-extrabold text-[#D4A342] uppercase transition-all cursor-pointer whitespace-nowrap shrink-0"
             >
               {language === 'es' ? 'ES' : 'EN'}
             </button>
@@ -499,10 +499,10 @@ export default function AwwwardsCinemaHUD({
             ) : (
               <button
                 onClick={onOpenAuth}
-                className="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-[#140A06]/80 border border-[#D4A342]/30 hover:border-[#D4A342] text-[#F0D080] text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer"
+                className="hidden sm:flex p-2 2xl:px-3 2xl:py-1.5 rounded-xl bg-[#140A06]/80 border border-[#D4A342]/30 hover:border-[#D4A342] text-[#F0D080] text-[10px] font-bold uppercase tracking-wider items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0"
               >
                 <LogIn className="w-3.5 h-3.5 text-[#D4A342]" />
-                <span className="hidden md:inline">{language === 'es' ? 'Acceso' : 'Login'}</span>
+                <span className="hidden 2xl:inline">{language === 'es' ? 'Acceso' : 'Login'}</span>
               </button>
             )}
 
@@ -510,7 +510,7 @@ export default function AwwwardsCinemaHUD({
             <button
               onClick={handleMenuClick}
               onMouseEnter={playHoverTickSound}
-              className="px-3 sm:px-4 py-2 rounded-xl font-mono text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-300 flex items-center gap-2 cursor-pointer shadow-[0_0_25px_rgba(212,163,66,0.3)] hover:scale-105"
+              className="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl font-mono text-[10px] font-black uppercase tracking-[0.14em] transition-all duration-300 flex items-center gap-1.5 cursor-pointer shadow-[0_0_25px_rgba(212,163,66,0.3)] hover:scale-105 whitespace-nowrap shrink-0"
               style={{
                 background: isMenuOpen
                   ? '#D32F2F'
@@ -518,8 +518,9 @@ export default function AwwwardsCinemaHUD({
                 color: isMenuOpen ? '#FFFFFF' : '#050301',
               }}
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>{isMenuOpen ? (language === 'es' ? 'CERRAR' : 'CLOSE') : 'INDEX // 05'}</span>
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+              <span className="sm:hidden">{isMenuOpen ? (language === 'es' ? 'CERRAR' : 'CLOSE') : 'MENÚ'}</span>
+              <span className="hidden sm:inline">{isMenuOpen ? (language === 'es' ? 'CERRAR' : 'CLOSE') : 'INDEX // 05'}</span>
             </button>
           </div>
         </div>

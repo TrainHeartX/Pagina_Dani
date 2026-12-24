@@ -98,7 +98,7 @@ export default function Master3DScrollytellingExperience() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gold-500/10 rounded-full blur-[160px] pointer-events-none" />
 
         {/* Floating Storytelling Overlay Card (Glassmorphism) */}
-        <div className="absolute top-20 left-6 md:left-16 z-20 max-w-md p-6 md:p-8 rounded-3xl bg-zinc-950/70 border border-gold-500/30 backdrop-blur-xl shadow-2xl text-white transition-all duration-500">
+        <div className="absolute top-16 sm:top-20 left-4 right-4 sm:right-auto sm:left-6 md:left-16 z-20 sm:max-w-md p-4 sm:p-6 md:p-8 rounded-3xl bg-zinc-950/80 border border-gold-500/30 backdrop-blur-xl shadow-2xl text-white transition-all duration-500">
           <div className="flex items-center gap-2 mb-3">
             {(() => {
               const PhaseIcon = activePhase.icon;

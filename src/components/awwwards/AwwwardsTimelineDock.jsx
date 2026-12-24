@@ -33,7 +33,7 @@ export default function AwwwardsTimelineDock({
   const [progressPct, setProgressPct] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(false);
   const [hoveredNode, setHoveredNode] = useState(null);
-  const [isCollapsed, setIsCollapsed] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 768 : false));
+  const [isCollapsed, setIsCollapsed] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 1024 : true));
   const rafRef = useRef(null);
 
   useEffect(() => {
@@ -96,7 +96,7 @@ export default function AwwwardsTimelineDock({
   };
 
   return (
-    <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[55] w-full max-w-3xl px-3 pointer-events-none">
+    <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[55] w-full max-w-[calc(100vw-8.5rem)] lg:max-w-2xl px-2 sm:px-3 pointer-events-none">
       <div className="flex flex-col items-center">
         {/* Collapse / Expand Mini Toggle */}
         <button
@@ -204,7 +204,7 @@ export default function AwwwardsTimelineDock({
                               initial={{ opacity: 0, y: 6, scale: 0.9 }}
                               animate={{ opacity: 1, y: 0, scale: 1 }}
                               exit={{ opacity: 0, y: 6, scale: 0.9 }}
-                              className="absolute bottom-7 px-2.5 py-1 rounded-lg bg-[#050301] border border-[#D4A342]/40 text-[9px] font-mono font-bold text-[#F0D080] whitespace-nowrap shadow-xl pointer-events-none"
+                              className="absolute bottom-9 z-30 px-2.5 py-1 rounded-lg bg-[#050301] border border-[#D4A342]/40 text-[9px] font-mono font-bold text-[#F0D080] whitespace-nowrap shadow-xl pointer-events-none"
                             >
                               {act.roman}: {copy.shortLabel}
                             </motion.div>

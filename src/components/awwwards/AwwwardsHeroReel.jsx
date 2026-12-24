@@ -129,7 +129,7 @@ export default function AwwwardsHeroReel({
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden pt-24 pb-16 px-4 sm:px-8 lg:px-14"
+      className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden pt-20 sm:pt-24 pb-24 sm:pb-28 px-4 sm:px-8 lg:px-14"
       style={{ perspective: '1600px' }}
     >
       {/* ── Layer 1: Full-Bleed Living Cinema Video & Volumetric Backdrop ── */}
@@ -167,10 +167,10 @@ export default function AwwwardsHeroReel({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="inline-flex flex-wrap items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#140A06]/90 border border-[#D4A342]/45 shadow-[0_0_35px_rgba(212,163,66,0.25)] backdrop-blur-xl"
+            className="inline-flex flex-wrap items-center gap-2 px-3 sm:px-4 py-1.5 rounded-2xl sm:rounded-full bg-[#140A06]/90 border border-[#D4A342]/45 shadow-[0_0_35px_rgba(212,163,66,0.25)] backdrop-blur-xl max-w-full"
           >
-            <span className="w-2 h-2 rounded-full bg-[#D32F2F] animate-ping" />
-            <span className="font-mono text-[10px] font-black uppercase tracking-[0.28em] text-[#F0D080]">
+            <span className="w-2 h-2 rounded-full bg-[#D32F2F] animate-ping shrink-0" />
+            <span className="font-mono text-[9px] sm:text-[10px] font-black uppercase tracking-[0.12em] sm:tracking-[0.24em] text-[#F0D080]">
               {language === 'es'
                 ? 'EXPERIENCIA INMERSIVA EN 5 ACTOS // RETO 7 DÍAS'
                 : '5-ACT IMMERSIVE EXPERIENCE // 7-DAY CHALLENGE'}
@@ -187,7 +187,7 @@ export default function AwwwardsHeroReel({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="font-serif font-black tracking-tight text-white leading-[0.95] drop-shadow-[0_15px_35px_rgba(0,0,0,0.85)]"
-              style={{ fontSize: 'clamp(2.7rem, 5.9vw, 5.6rem)' }}
+              style={{ fontSize: 'clamp(2.15rem, 5.2vw, 5.2rem)' }}
             >
               {language === 'es' ? (
                 <>
@@ -248,7 +248,7 @@ export default function AwwwardsHeroReel({
                 onSelectAct('elixir');
               }}
               onMouseEnter={playHoverTickSound}
-              className="group relative overflow-hidden px-7 py-4 rounded-2xl font-mono text-xs font-black uppercase tracking-[0.2em] text-[#050301] flex items-center gap-3 cursor-pointer transition-all duration-300 hover:scale-[1.04] shadow-[0_20px_55px_rgba(212,163,66,0.45)]"
+              className="w-full sm:w-auto justify-center group relative overflow-hidden px-5 sm:px-7 py-3.5 sm:py-4 rounded-2xl font-mono text-[11px] sm:text-xs font-black uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#050301] flex items-center gap-2.5 sm:gap-3 cursor-pointer transition-all duration-300 hover:scale-[1.04] shadow-[0_20px_55px_rgba(212,163,66,0.45)]"
               style={{
                 background:
                   'linear-gradient(135deg, #FAF6F0 0%, #F0D080 45%, #D4A342 100%)',
@@ -360,14 +360,14 @@ export default function AwwwardsHeroReel({
 
           <div className="relative rounded-3xl overflow-hidden border border-[#D4A342]/55 bg-[#090402] shadow-[0_35px_100px_rgba(0,0,0,0.95)] group">
             {/* Top Camera Monitor Header */}
-            <div className="px-4 py-3 bg-[#120804] border-b border-[#D4A342]/25 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#D32F2F] animate-ping" />
-                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#F0D080]">
-                  PROYECCIÓN IMAX // ANDERSON BALLEN
+            <div className="px-3 sm:px-4 py-3 bg-[#120804] border-b border-[#D4A342]/25 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="w-2 h-2 rounded-full bg-[#D32F2F] animate-ping shrink-0" />
+                <span className="font-mono text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#F0D080] truncate">
+                  PROYECCIÓN IMAX // ANDERSON
                 </span>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   onClick={toggleInlinePlay}
                   className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-zinc-300 hover:text-white cursor-pointer"
@@ -457,7 +457,7 @@ export default function AwwwardsHeroReel({
             </div>
 
             {/* Bottom Dual Reel Bar */}
-            <div className="p-3.5 bg-[#0D0603] border-t border-[#D4A342]/25 flex items-center justify-between gap-2">
+            <div className="p-3 sm:p-3.5 bg-[#0D0603] border-t border-[#D4A342]/25 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
               <button
                 onClick={openModal}
                 className="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#D4A342]/25 to-[#D32F2F]/20 hover:from-[#F0D080] hover:to-[#D4A342] text-[#F0D080] hover:text-[#050301] border border-[#D4A342]/40 font-mono text-[10px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer"

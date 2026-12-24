@@ -121,11 +121,16 @@ export const MagneticCursor = () => {
     // Only show on devices with fine pointer
     if (typeof window !== 'undefined' && !window.matchMedia('(pointer: fine)').matches) return;
 
-    setIsVisible(true);
-    // Pequeño delay para asegurar que los refs del DOM están listos
+    // Show cursor only after the first real mouse movement (avoids frozen ring at 0,0)
+    let hasMoved = false;
     requestAnimationFrame(() => initGsapQuickTo());
 
     const handleMouseMove = (e) => {
+      if (!hasMoved) {
+        hasMoved = true;
+        setIsVisible(true);
+        requestAnimationFrame(() => initGsapQuickTo());
+      }
       mousePos.current = { x: e.clientX, y: e.clientY };
 
       // GSAP quickTo — mueve outer ring e inner core directamente al DOM

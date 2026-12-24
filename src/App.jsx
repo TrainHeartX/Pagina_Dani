@@ -5285,7 +5285,7 @@ function App() {
       </AnimatePresence>
 
       {/* CHATBOT FLOATING BUTTON AND WINDOW (Stacked cleanly above WhatsApp pulse) */}
-      <div className="fixed bottom-24 right-6 z-50 flex flex-col items-end">
+      <div className="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 z-[60] flex flex-col items-end">
         <AnimatePresence>
           {isChatOpen && (
             isThreadsViewOpen ? (
@@ -5293,7 +5293,7 @@ function App() {
                 initial={{ opacity: 0, y: 50, scale: 0.9 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 50, scale: 0.9 }}
-                className="w-80 sm:w-96 h-[450px] glass-panel rounded-2xl border border-luxury-border shadow-2xl flex flex-col mb-4 overflow-hidden"
+                className="w-[calc(100vw-2rem)] max-w-sm h-[min(450px,65vh)] bg-[#0C0603]/96 backdrop-blur-2xl rounded-2xl border border-[#D4A342]/35 shadow-[0_25px_70px_rgba(0,0,0,0.95)] flex flex-col mb-4 overflow-hidden"
               >
                 {/* Header */}
                 <div className="p-4 border-b border-luxury-border flex justify-between items-center bg-luxury-black/60">
@@ -5361,7 +5361,7 @@ function App() {
                 initial={{ opacity: 0, y: 50, scale: 0.9 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 50, scale: 0.9 }}
-                className="w-80 sm:w-96 h-[450px] glass-panel rounded-2xl border border-luxury-border shadow-2xl flex flex-col mb-4 overflow-hidden"
+                className="w-[calc(100vw-2rem)] max-w-sm h-[min(450px,65vh)] bg-[#0C0603]/96 backdrop-blur-2xl rounded-2xl border border-[#D4A342]/35 shadow-[0_25px_70px_rgba(0,0,0,0.95)] flex flex-col mb-4 overflow-hidden"
               >
                 {/* Header */}
                 <div className="p-4 border-b border-luxury-border flex justify-between items-center bg-luxury-black/60">

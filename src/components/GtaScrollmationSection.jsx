@@ -175,12 +175,12 @@ export default function GtaScrollmationSection({
   return (
     <section
       ref={sectionRef}
-      className="relative flex w-full"
+      className="relative flex flex-col md:flex-row w-full overflow-x-clip"
     >
-      {/* ── Columna izquierda (sticky top-0 nativo) ─────────────────────── */}
+      {/* ── Columna izquierda (sticky top-0 en desktop, apilada en móvil) ── */}
       <div
         ref={stickyColRef}
-        className="sticky top-0 w-full md:w-[45%] h-screen flex-shrink-0 overflow-hidden z-10"
+        className="relative md:sticky md:top-0 w-full md:w-[45%] min-h-[60vh] md:h-screen flex-shrink-0 overflow-hidden z-10"
       >
         {/* Imagen de fondo con zoom y soporte de crossfade */}
         <div className="absolute inset-0 overflow-hidden">
@@ -259,9 +259,9 @@ export default function GtaScrollmationSection({
         />
 
         {/* Número de día actual (decorativo) */}
-        <div className="absolute bottom-6 left-6" style={{ zIndex: 3 }}>
+        <div className="absolute bottom-6 left-4 sm:left-6 pointer-events-none" style={{ zIndex: 3 }}>
           <span className="font-serif font-bold leading-none select-none transition-all duration-500"
-            style={{ fontSize: 'clamp(80px, 16vw, 140px)', color: `${accentColor}18`, WebkitTextStroke: `1px ${accentColor}30` }}
+            style={{ fontSize: 'clamp(56px, 14vw, 130px)', color: `${accentColor}18`, WebkitTextStroke: `1px ${accentColor}30` }}
           >{panels[activeDayIndex]?.day || (activeDayIndex + 1)}</span>
         </div>
 
@@ -282,7 +282,7 @@ export default function GtaScrollmationSection({
           <div
             key={i}
             ref={(el) => { panelRefs.current[i] = el; }}
-            className="min-h-screen flex flex-col justify-center px-8 md:px-16 py-24 relative"
+            className="min-h-[60vh] md:min-h-screen flex flex-col justify-center px-5 sm:px-8 md:px-16 py-16 md:py-24 relative"
           >
             {/* Línea vertical de progreso */}
             <div className="absolute left-0 top-0 bottom-0 w-1 bg-white/5">
