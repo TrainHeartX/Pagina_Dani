@@ -5425,8 +5425,8 @@ function App() {
                     ) : (
                       <div className="h-full flex flex-col justify-center items-center text-center text-zinc-500 py-12">
                         <Bot className="w-8 h-8 text-zinc-700 mb-2 animate-bounce" />
-                        <p className="text-xs font-semibold text-zinc-400">¡Hola! Soy tu Asistente Experto</p>
-                        <p className="text-[10px] text-zinc-600 font-medium">Pregúntame sobre los productos Gano Excel, beneficios del Ganoderma o cómo unirte al equipo.</p>
+                        <p className="text-xs font-semibold text-zinc-200">¡Hola! Soy tu Asistente Experto</p>
+                        <p className="text-[11px] text-zinc-400 font-medium leading-relaxed">Pregúntame sobre los productos Gano Excel, beneficios del Ganoderma o cómo unirte al equipo.</p>
                       </div>
                     )
                   )}
