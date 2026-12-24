@@ -102,7 +102,7 @@ export default function VipHoloCard3D({
   const handleBuyWithCode = (e) => {
     if (e) e.stopPropagation();
     playGoldChimeSound();
-    const phone = '16264845350';
+    const phone = '19093298849';
     const text = encodeURIComponent(`¡Hola! Deseo comprar productos Gano Excel con el código de distribuidor oficial: ${code} de Anderson Daniel Ballen.`);
     window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
   };

@@ -1917,9 +1917,9 @@ app.post('/api/auth/update-profile', (req, res) => {
 app.get('/api/auth/anderson-phone', (req, res) => {
   db.get('SELECT phone FROM clientes WHERE username = "Anderson"', [], (err, row) => {
     if (err || !row) {
-      return res.json({ phone: '13215394502' });
+      return res.json({ phone: '19093298849' });
     }
-    res.json({ phone: row.phone || '13215394502' });
+    res.json({ phone: row.phone || '19093298849' });
   });
 });
 

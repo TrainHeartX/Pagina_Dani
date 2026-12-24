@@ -362,12 +362,12 @@ export default function AwwwardsFullscreenMenu({
           >
             <div className="flex flex-wrap items-center gap-3">
               <a
-                href="https://wa.me/573215394502"
+                href="https://wa.me/19093298849"
                 target="_blank"
                 rel="noreferrer"
                 className="px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-bold flex items-center gap-2 transition-all"
               >
-                <Phone className="w-3.5 h-3.5" /> WhatsApp Concierge (+57 321 539 4502)
+                <Phone className="w-3.5 h-3.5" /> WhatsApp Concierge (+1 (909) 329-8849)
               </a>
 
               <button

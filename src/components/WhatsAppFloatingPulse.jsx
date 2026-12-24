@@ -53,7 +53,7 @@ export const WhatsAppFloatingPulse = ({ language }) => {
             </div>
 
             <a
-              href="https://wa.me/573215394502"
+              href="https://wa.me/19093298849"
               target="_blank"
               rel="noreferrer"
               className="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(16,185,129,0.4)] cursor-pointer"
