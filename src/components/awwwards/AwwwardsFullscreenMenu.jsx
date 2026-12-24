@@ -462,6 +462,15 @@ export default function AwwwardsFullscreenMenu({
             </div>
 
             <div className="flex items-center gap-3">
+              <a
+                href="../"
+                onMouseEnter={playHoverTickSound}
+                className="px-3.5 py-1.5 rounded-xl bg-[#D4A342]/15 hover:bg-[#D4A342]/25 border border-[#D4A342]/45 text-[#F0D080] font-mono text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-all"
+              >
+                <span>↺</span>
+                <span>{language === 'es' ? 'Versión Clásica' : 'Classic Version'}</span>
+              </a>
+
               <button
                 onClick={handleToggleLang}
                 className="px-3 py-1.5 rounded-xl bg-white/5 border border-[#D4A342]/30 text-[#D4A342] font-mono text-[11px] font-bold uppercase cursor-pointer"

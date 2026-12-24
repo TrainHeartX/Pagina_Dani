@@ -327,6 +327,17 @@ export default function AwwwardsCinemaHUD({
               <span className="hidden xl:inline font-mono text-[10px] text-zinc-400">⌘K</span>
             </button>
 
+            {/* Switch to Classic Version */}
+            <a
+              href="../"
+              onMouseEnter={playHoverTickSound}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#140A06]/85 border border-[#D4A342]/30 hover:border-[#F0D080] text-[10px] font-mono font-bold text-[#F0D080] hover:text-white uppercase tracking-wider transition-all"
+              title={language === 'es' ? 'Volver a la Versión Clásica' : 'Switch to Classic Version'}
+            >
+              <span>↺</span>
+              <span className="hidden xl:inline">{language === 'es' ? 'Clásica' : 'Classic'}</span>
+            </a>
+
             {/* Language Toggle */}
             <button
               onClick={handleToggleLanguage}
