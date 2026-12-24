@@ -240,12 +240,12 @@ export const deleteUser = async (adminUser, userId) => {
 export const getAndersonPhone = async () => {
   try {
     const res = await fetch('/api/auth/anderson-phone');
-    if (!res.ok) return '13215394502';
+    if (!res.ok) return '19093298849';
     const data = await res.json();
-    return data.phone || '13215394502';
+    return data.phone || '19093298849';
   } catch (e) {
     console.error('Error fetching Anderson phone:', e);
-    return '13215394502';
+    return '19093298849';
   }
 };
 
